@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+ane/build/*.o
+ane/build/test_*
+.DS_Store
+~/.qibo/
+# keep pre-built dylib
+!ane/build/libqibo_ane.dylib

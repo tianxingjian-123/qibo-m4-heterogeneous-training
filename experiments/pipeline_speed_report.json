@@ -1,0 +1,15 @@
+{
+  "serial_mean_ms": 28.93,
+  "serial_p50_ms": 28.49,
+  "serial_p95_ms": 29.63,
+  "serial_p99_ms": 37.96,
+  "pipeline_mean_ms": 28.99,
+  "pipeline_p50_ms": 28.8,
+  "pipeline_p95_ms": 30.71,
+  "pipeline_p99_ms": 34.75,
+  "speedup": 1.0,
+  "watchdog_health": 100.0,
+  "p99_degraded": false,
+  "pass": false,
+  "note": "Pipeline mode not faster yet: each ANE matmul compiles per call (no pre-compiled programs). Speedup expected after pre-compilation eliminates 18ms/op compile cost."
+}

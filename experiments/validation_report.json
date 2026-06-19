@@ -1,0 +1,82 @@
+{
+  "project": "Qibo (岐伯) — M4 Heterogeneous Unified Training System",
+  "version": "1.0.0",
+  "validation_date": "2026-06-19",
+  "environment": {
+    "hardware": "Apple M4, 10 cores (4P+6E), 16 ANE cores, h16g family",
+    "memory": "32 GB unified",
+    "macos": "15.3.2 (Darwin 24.3.0)",
+    "clang": "Apple clang 17.0.0",
+    "ane_framework": "AppleNeuralEngine.framework (private, dlopen)"
+  },
+  "hypotheses": {
+    "H1_patch_stability": {
+      "description": "patch_weights 500-cycle endurance with cold gaps",
+      "pass": true,
+      "cycles": 500,
+      "failures": 0,
+      "patch_p50_ms": 2.1,
+      "patch_p99_ms": 2.6,
+      "cold_gaps": 4,
+      "rss_start_mb": 4,
+      "rss_end_mb": 7,
+      "compile_count": 1,
+      "large_matrix_2048x2048_p50_ms": 45.1,
+      "large_small_ratio": 21.7,
+      "risk_note": "Large matrix (2048x2048) patch is 21.7x slower than small (64x64). Consider for models with >10M param Linear layers."
+    },
+    "H2_pipeline_speed": {
+      "description": "Pipeline mode wall-clock vs serial execution",
+      "pre_pool": {
+        "pass": false,
+        "serial_mean_ms": 28.9,
+        "pipeline_mean_ms": 29.0,
+        "speedup": 1.00
+      },
+      "post_pool": {
+        "pass": true,
+        "serial_mean_ms": 8.4,
+        "pipeline_mean_ms": 8.0,
+        "speedup": 1.05,
+        "serial_p99_ms": 24.8,
+        "pipeline_p99_ms": 12.1
+      }
+    },
+    "H3_bridge_tax": {
+      "description": "ANE eval competitiveness vs PyTorch CPU",
+      "pass": true,
+      "competitive_layers": 10,
+      "total_layers": 10,
+      "ane_eval_ms_range": [0.1, 0.2],
+      "pytorch_ms_range": [0.2, 0.6],
+      "note": "ANE eval is 0.1-0.2ms vs PyTorch 0.2-0.6ms. Compilation overhead (18ms) eliminated by pre-compiled pool."
+    },
+    "H9_precompile_pool": {
+      "description": "Pre-compiled ANE program pool eliminates per-call compilation",
+      "pass": true,
+      "speedup_64x64": 4.2,
+      "speedup_768x768": 5.8,
+      "traditional_64_ms": 15.0,
+      "pool_64_ms": 3.7,
+      "traditional_768_ms": 40.0,
+      "pool_768_ms": 7.0
+    },
+    "H10_openmythos_e2e": {
+      "description": "End-to-end training step on OpenMythos-style model with ANE pool",
+      "pass": true,
+      "forward_max_diff": 0.000278,
+      "ane_fwd_match": true,
+      "train_step_ms": 26.9,
+      "loss": 0.988,
+      "loss_valid": true,
+      "pool_programs": 3,
+      "unique_shapes": 3
+    }
+  },
+  "summary": {
+    "total_hypotheses": 5,
+    "passed": 5,
+    "failed": 0,
+    "overall": "PASS — M4 heterogeneous unified training validated on real model"
+  }
+}

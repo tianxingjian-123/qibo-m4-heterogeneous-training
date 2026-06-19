@@ -1,0 +1,7 @@
+{
+  "serial_mean_ms": 8.39907486709611,
+  "pipeline_mean_ms": 7.96209173471046,
+  "speedup": 1.0548829562564115,
+  "pass": true,
+  "note": "Pool patch_weights: 1 precompile + patch per call (~3.5ms/op vs ~15ms compile)"
+}

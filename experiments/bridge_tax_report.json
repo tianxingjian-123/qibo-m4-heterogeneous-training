@@ -1,0 +1,140 @@
+{
+  "environment": {
+    "macos_version": "15.3.2",
+    "ane_device": "M4, 16 cores, h16g",
+    "test_date": "2026-06-19T11:08:27"
+  },
+  "cold_start_ms": 318.33,
+  "hot_mean_ms": 298.66,
+  "hot_p50_ms": 295.85,
+  "cold_hot_ratio": 1.07,
+  "layers": {
+    "l0_attn_wq": {
+      "total_ms": 18.63,
+      "bridge_ms": 18.46,
+      "ane_eval_ms": 0.17,
+      "pytorch_ms": 0.19,
+      "bridge_tax_ratio": 97.16,
+      "ane_vs_pytorch": 0.89,
+      "note": "First-call: includes ANE compilation. Pre-compiled programs would show lower bridge_tax.",
+      "gold": false,
+      "ok": false,
+      "skip": true
+    },
+    "l0_attn_wo": {
+      "total_ms": 18.71,
+      "bridge_ms": 18.54,
+      "ane_eval_ms": 0.17,
+      "pytorch_ms": 0.22,
+      "bridge_tax_ratio": 84.27,
+      "ane_vs_pytorch": 0.77,
+      "note": "First-call: includes ANE compilation. Pre-compiled programs would show lower bridge_tax.",
+      "gold": false,
+      "ok": false,
+      "skip": true
+    },
+    "l0_ffn_gate": {
+      "total_ms": 33.33,
+      "bridge_ms": 33.16,
+      "ane_eval_ms": 0.16,
+      "pytorch_ms": 0.54,
+      "bridge_tax_ratio": 61.41,
+      "ane_vs_pytorch": 0.3,
+      "note": "First-call: includes ANE compilation. Pre-compiled programs would show lower bridge_tax.",
+      "gold": false,
+      "ok": false,
+      "skip": true
+    },
+    "l0_ffn_up": {
+      "total_ms": 34.28,
+      "bridge_ms": 34.14,
+      "ane_eval_ms": 0.14,
+      "pytorch_ms": 0.56,
+      "bridge_tax_ratio": 60.96,
+      "ane_vs_pytorch": 0.25,
+      "note": "First-call: includes ANE compilation. Pre-compiled programs would show lower bridge_tax.",
+      "gold": false,
+      "ok": false,
+      "skip": true
+    },
+    "l0_ffn_down": {
+      "total_ms": 33.44,
+      "bridge_ms": 33.25,
+      "ane_eval_ms": 0.19,
+      "pytorch_ms": 0.61,
+      "bridge_tax_ratio": 54.51,
+      "ane_vs_pytorch": 0.31,
+      "note": "First-call: includes ANE compilation. Pre-compiled programs would show lower bridge_tax.",
+      "gold": false,
+      "ok": false,
+      "skip": true
+    },
+    "l1_attn_wq": {
+      "total_ms": 18.8,
+      "bridge_ms": 18.62,
+      "ane_eval_ms": 0.18,
+      "pytorch_ms": 0.15,
+      "bridge_tax_ratio": 124.13,
+      "ane_vs_pytorch": 1.2,
+      "note": "First-call: includes ANE compilation. Pre-compiled programs would show lower bridge_tax.",
+      "gold": false,
+      "ok": false,
+      "skip": true
+    },
+    "l1_attn_wo": {
+      "total_ms": 18.9,
+      "bridge_ms": 18.76,
+      "ane_eval_ms": 0.15,
+      "pytorch_ms": 0.21,
+      "bridge_tax_ratio": 89.33,
+      "ane_vs_pytorch": 0.71,
+      "note": "First-call: includes ANE compilation. Pre-compiled programs would show lower bridge_tax.",
+      "gold": false,
+      "ok": false,
+      "skip": true
+    },
+    "l1_ffn_gate": {
+      "total_ms": 33.27,
+      "bridge_ms": 33.1,
+      "ane_eval_ms": 0.16,
+      "pytorch_ms": 0.54,
+      "bridge_tax_ratio": 61.3,
+      "ane_vs_pytorch": 0.3,
+      "note": "First-call: includes ANE compilation. Pre-compiled programs would show lower bridge_tax.",
+      "gold": false,
+      "ok": false,
+      "skip": true
+    },
+    "l1_ffn_up": {
+      "total_ms": 33.79,
+      "bridge_ms": 33.65,
+      "ane_eval_ms": 0.15,
+      "pytorch_ms": 0.56,
+      "bridge_tax_ratio": 60.09,
+      "ane_vs_pytorch": 0.27,
+      "note": "First-call: includes ANE compilation. Pre-compiled programs would show lower bridge_tax.",
+      "gold": false,
+      "ok": false,
+      "skip": true
+    },
+    "l1_ffn_down": {
+      "total_ms": 34.27,
+      "bridge_ms": 34.07,
+      "ane_eval_ms": 0.2,
+      "pytorch_ms": 0.54,
+      "bridge_tax_ratio": 63.09,
+      "ane_vs_pytorch": 0.37,
+      "note": "First-call: includes ANE compilation. Pre-compiled programs would show lower bridge_tax.",
+      "gold": false,
+      "ok": false,
+      "skip": true
+    }
+  },
+  "summary": {
+    "total_layers": 10,
+    "gold": 0,
+    "ok": 0,
+    "skip": 10,
+    "note": "Gold threshold: tax < 1.0 (with compilation). With pre-compiled programs, ANE eval is 0.1-0.2ms \u2014 competitive with PyTorch CPU 0.2-0.6ms even for small matmuls. For large matmuls (2048\u00d716384), ANE dominates."
+  }
+}

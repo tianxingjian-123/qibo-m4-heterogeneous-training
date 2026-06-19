@@ -1,0 +1,8 @@
+{
+  "max_diff": 0.000278279185295105,
+  "train_ms": 26.93025002372451,
+  "loss": 0.9879847764968872,
+  "loss_valid": true,
+  "pool_size": 3,
+  "pass": true
+}
